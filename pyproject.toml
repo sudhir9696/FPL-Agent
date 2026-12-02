@@ -13,8 +13,13 @@ dependencies = ["requests>=2.28"]
 
 [project.optional-dependencies]
 # PuLP gives a provably optimal squad; without it a local search is used.
-solver = ["pulp>=2.7"]
-dev = ["pytest>=7.0", "pulp>=2.7"]
+# Capped below 4.0: PuLP 4.x rewrote LpVariable on a Rust core and dropped
+# LpVariable.dicts(), which optimizer.py relies on. That makes the ILP path
+# raise on construction, so it silently falls back to local search -- no
+# error, just a worse squad. Lift the cap only after porting optimizer.py
+# to the new variable-construction API.
+solver = ["pulp>=2.7,<4"]
+dev = ["pytest>=7.0", "pulp>=2.7,<4"]
 
 [project.scripts]
 fpl-agent = "fpl_agent.cli:main"
