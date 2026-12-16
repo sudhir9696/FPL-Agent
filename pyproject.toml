@@ -13,8 +13,11 @@ dependencies = ["requests>=2.28"]
 
 [project.optional-dependencies]
 # PuLP gives a provably optimal squad; without it a local search is used.
-solver = ["pulp>=2.7"]
-dev = ["pytest>=7.0", "pulp>=2.7"]
+# Capped below 4.0: pulp 4.x dropped the bundled CBC binary and the
+# LpVariable.dicts/PULP_CBC_CMD APIs this project uses, so "pulp installed"
+# stops meaning "ILP available" above that line.
+solver = ["pulp>=2.7,<4.0"]
+dev = ["pytest>=7.0", "pulp>=2.7,<4.0"]
 
 [project.scripts]
 fpl-agent = "fpl_agent.cli:main"
