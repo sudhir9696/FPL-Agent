@@ -13,8 +13,13 @@ dependencies = ["requests>=2.28"]
 
 [project.optional-dependencies]
 # PuLP gives a provably optimal squad; without it a local search is used.
-solver = ["pulp>=2.7"]
-dev = ["pytest>=7.0", "pulp>=2.7"]
+# Pinned below 3: PuLP 3.0 rewrote LpVariable on a Rust core and dropped
+# LpVariable.dicts and PULP_CBC_CMD, so optimizer.py's calls raise
+# AttributeError against any 3.x/4.x release and silently fall back to the
+# local search -- with a log warning, not a hard failure, so it's easy to
+# miss. Re-port optimizer.py to the new API before lifting this pin.
+solver = ["pulp>=2.7,<3"]
+dev = ["pytest>=7.0", "pulp>=2.7,<3"]
 
 [project.scripts]
 fpl-agent = "fpl_agent.cli:main"
